@@ -14,13 +14,15 @@ function Highlighted({ text, scores }: { text: string; scores: Map<string, numbe
   // Split on whitespace, keep the spaces, and colour each word by how much it
   // pushed the model towards "scam" (red) or "safe" (green).
   const parts = text.split(/(\s+)/)
+  const per = parts.map((p) => tokenize(p).reduce((acc, t) => acc + (scores.get(t) ?? 0), 0))
+  const max = Math.max(1e-6, ...per.map(Math.abs))
   return (
     <p className="highlight" aria-label="Message with words coloured by their effect on the score">
       {parts.map((p, i) => {
         if (/^\s+$/.test(p) || !p) return p
-        const s = tokenize(p).reduce((acc, t) => acc + (scores.get(t) ?? 0), 0)
-        const a = Math.min(1, Math.abs(s) * 2.2)
-        if (a < 0.08) return <span key={i}>{p}</span>
+        const s = per[i]
+        const a = Math.abs(s) / max // relative to the strongest word in this message
+        if (a < 0.22) return <span key={i}>{p}</span>
         const bg = s > 0 ? `rgba(220, 38, 38, ${0.12 + a * 0.38})` : `rgba(22, 163, 74, ${0.1 + a * 0.3})`
         return <mark key={i} style={{ background: bg }} title={`${s > 0 ? '+' : ''}${s.toFixed(2)} towards ${s > 0 ? 'scam' : 'safe'}`}>{p}</mark>
       })}

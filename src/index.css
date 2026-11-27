@@ -49,7 +49,7 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 .verdict .type { color: var(--ink); font-weight: 700; }
 .meter { --deg: calc(var(--p) * 360deg); flex: none; width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; align-content: center; background: radial-gradient(closest-side, var(--card) 76%, transparent 77%), conic-gradient(var(--c) var(--deg), #eceae4 0); }
 .meter span { font-size: 26px; font-weight: 800; line-height: 1; }
-.meter small { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.meter small { font-size: 9.5px; letter-spacing: .04em !important; text-align: center; max-width: 64px; line-height: 1.1; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
 .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 20px; }
 .panel { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fcfbf8; }
 .panel h3, .help h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
@@ -75,6 +75,8 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
   .grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
   .verdict { align-items: flex-start; }
-  .meter { width: 88px; height: 88px; }
+  .meter { width: 92px; height: 92px; }
+  .meter span { font-size: 22px; }
+  .meter small { font-size: 8.5px; }
   .actions { width: 100%; } .actions .primary { flex: 1; }
 }
